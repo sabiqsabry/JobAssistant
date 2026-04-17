@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>Job Assistant Pro</h1>
+        <p>
+          Upload one CV, source 10-20 jobs, generate tailored CV + cover letter packs, export PDF/CSV, and run guided apply automation with manual final submit.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>1) Upload CV (PDF)</h2>
+        <div id="dropzone" class="dropzone">
+          <input id="cvFile" type="file" accept="application/pdf" hidden />
+          <p>Drag and drop your CV PDF here</p>
+          <button id="pickFileBtn" class="btn ghost">Choose File</button>
+        </div>
+        <div id="cvMeta" class="meta hidden"></div>
+      </section>
+
+      <section class="panel">
+        <h2>2) Build Session Pack</h2>
+        <div class="grid">
+          <label>
+            Target Roles (comma separated)
+            <input id="roles" type="text" placeholder="AI Engineer, Data Analyst, ML Engineer" />
+          </label>
+          <label>
+            Preferred Location
+            <input id="location" type="text" value="Remote" />
+          </label>
+          <label>
+            Jobs Count (10-20)
+            <input id="jobsCount" type="number" min="10" max="20" value="12" />
+          </label>
+          <label>
+            OpenAI API Key (optional)
+            <input id="apiKey" type="password" placeholder="sk-..." />
+          </label>
+          <label>
+            Model (optional)
+            <input id="model" type="text" placeholder="gpt-4.1-mini" />
+          </label>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle"><input id="includeCoverLetters" type="checkbox" checked /> Generate Cover Letters</label>
+          <label class="toggle"><input id="exportPdf" type="checkbox" checked /> Export PDFs</label>
+        </div>
+
+        <button id="runBtn" class="btn">Run Job Session</button>
+      </section>
+
+      <section class="panel">
+        <h2>3) Guided Apply Automation</h2>
+        <div class="grid">
+          <label>
+            Mode
+            <select id="applyMode">
+              <option value="autofill">Autofill + Upload CV</option>
+              <option value="open_only">Open Links Only</option>
+            </select>
+          </label>
+          <label>
+            Max Jobs to Open
+            <input id="applyMaxJobs" type="number" min="1" max="20" value="5" />
+          </label>
+          <label>
+            CV File Type
+            <select id="cvFileType">
+              <option value="tailored">Tailored CV per Job</option>
+              <option value="original">Original CV</option>
+            </select>
+          </label>
+          <label>
+            Full Name
+            <input id="fullName" type="text" placeholder="Your Name" />
+          </label>
+          <label>
+            Email
+            <input id="email" type="email" placeholder="you@email.com" />
+          </label>
+          <label>
+            Phone
+            <input id="phone" type="text" placeholder="+1..." />
+          </label>
+          <label>
+            LinkedIn
+            <input id="linkedin" type="text" placeholder="https://linkedin.com/in/..." />
+          </label>
+          <label>
+            Portfolio
+            <input id="portfolio" type="text" placeholder="https://..." />
+          </label>
+        </div>
+        <button id="applyBtn" class="btn secondary">Run Guided Apply</button>
+        <p class="note">Safety behavior: this does not click final submit. You review and submit manually.</p>
+      </section>
+
+      <section class="panel">
+        <h2>4) Results</h2>
+        <div id="status" class="status">Waiting to start.</div>
+        <div id="sessionDownloads" class="session-downloads"></div>
+        <div id="results" class="results"></div>
+        <pre id="applyLogs" class="logs hidden"></pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
